@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Terminal Simulator — Learn Linux by Doing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="boot-screen">
+        <pre id="boot-text"></pre>
+    </div>
+    <div id="terminal-container" style="display:none;">
+        <div id="terminal-header">
+            <div class="header-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+            </div>
+            <span class="header-title">student@linux-lab: ~</span>
+            <div class="header-right">
+                <button id="help-btn" title="Help">?</button>
+            </div>
+        </div>
+        <div id="terminal" tabindex="0">
+            <div id="output"></div>
+            <div id="input-line">
+                <span id="prompt"></span>
+                <div id="input-wrapper">
+                    <input type="text" id="command-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="help-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Linux Terminal Simulator</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+
+                <h3>Getting Started</h3>
+                <p style="color:#ccc; margin-bottom:12px;">Type <code>tutorial</code> to start interactive lessons that teach you step by step!</p>
+
+                <h3>All Commands (60+)</h3>
+                <table>
+                    <tr><th colspan="2" style="color:#00ff41;">Navigation & Files</th></tr>
+                    <tr><td>ls [-lah] [path]</td><td>List files (-l detail, -a hidden, -h human sizes)</td></tr>
+                    <tr><td>cd [path]</td><td>Change directory (cd .., cd ~, cd -)</td></tr>
+                    <tr><td>pwd</td><td>Print current directory</td></tr>
+                    <tr><td>cat [-n] file</td><td>Display file contents (-n line numbers)</td></tr>
+                    <tr><td>echo text</td><td>Print text (supports &gt; and &gt;&gt; redirection)</td></tr>
+                    <tr><td>mkdir [-p] dir</td><td>Create directory (-p create parents)</td></tr>
+                    <tr><td>touch file</td><td>Create empty file or update timestamp</td></tr>
+                    <tr><td>rm [-rf] path</td><td>Remove files/dirs (-r recursive, -f force)</td></tr>
+                    <tr><td>cp [-r] src dest</td><td>Copy files (-r for directories)</td></tr>
+                    <tr><td>mv src dest</td><td>Move or rename files</td></tr>
+                    <tr><td>ln [-s] target link</td><td>Create links (-s symbolic)</td></tr>
+
+                    <tr><th colspan="2" style="color:#00ff41;">Viewing & Searching</th></tr>
+                    <tr><td>head/tail [-n N] file</td><td>Show first/last N lines</td></tr>
+                    <tr><td>grep [-invc] pattern file</td><td>Search text (-i case-insensitive, -n line numbers, -v invert, -c count)</td></tr>
+                    <tr><td>find path -name pattern</td><td>Find files by name (supports * wildcards)</td></tr>
+                    <tr><td>wc [-lwc] file</td><td>Count lines, words, characters</td></tr>
+                    <tr><td>diff file1 file2</td><td>Compare two files</td></tr>
+                    <tr><td>less/more file</td><td>View file contents</td></tr>
+                    <tr><td>stat file</td><td>Detailed file info (size, permissions, dates)</td></tr>
+                    <tr><td>file path</td><td>Detect file type</td></tr>
+
+                    <tr><th colspan="2" style="color:#00ff41;">Text Processing (Pipes)</th></tr>
+                    <tr><td>cut -d delim -f N</td><td>Extract columns from text</td></tr>
+                    <tr><td>awk -F sep '{print $N}'</td><td>Process fields/columns</td></tr>
+                    <tr><td>sed 's/old/new/g'</td><td>Find and replace text</td></tr>
+                    <tr><td>sort [-rnuk] file</td><td>Sort lines (-r reverse, -n numeric, -u unique)</td></tr>
+                    <tr><td>uniq [-c] file</td><td>Remove duplicates (-c count)</td></tr>
+                    <tr><td>tr SET1 SET2</td><td>Replace characters</td></tr>
+                    <tr><td>tee [-a] file</td><td>Output to screen AND file</td></tr>
+                    <tr><td>xargs command</td><td>Build commands from pipe input</td></tr>
+
+                    <tr><th colspan="2" style="color:#00ff41;">Permissions & Ownership</th></tr>
+                    <tr><td>chmod [-R] mode file</td><td>Change permissions (755, 644, u+x)</td></tr>
+                    <tr><td>chown [-R] user:group file</td><td>Change owner (needs sudo)</td></tr>
+                    <tr><td>chgrp group file</td><td>Change group (needs sudo)</td></tr>
+
+                    <tr><th colspan="2" style="color:#00ff41;">System & Processes</th></tr>
+                    <tr><td>whoami / id / groups</td><td>Current user info</td></tr>
+                    <tr><td>uname -a</td><td>System info (kernel, architecture)</td></tr>
+                    <tr><td>ps aux</td><td>List all running processes</td></tr>
+                    <tr><td>top</td><td>System resource monitor</td></tr>
+                    <tr><td>kill [-9] PID</td><td>Stop a process (signal)</td></tr>
+                    <tr><td>df -h / free -h</td><td>Disk space / Memory usage</td></tr>
+                    <tr><td>du -sh path</td><td>Directory size</td></tr>
+                    <tr><td>date / cal / uptime</td><td>Date, calendar, uptime</td></tr>
+
+                    <tr><th colspan="2" style="color:#00ff41;">Networking</th></tr>
+                    <tr><td>ping [-c N] host</td><td>Test connectivity</td></tr>
+                    <tr><td>curl URL</td><td>Fetch web content</td></tr>
+                    <tr><td>wget URL</td><td>Download files</td></tr>
+                    <tr><td>ip addr</td><td>Show IP addresses</td></tr>
+                    <tr><td>netstat -tulnp / ss</td><td>Show listening ports</td></tr>
+                    <tr><td>ssh / scp</td><td>Remote login / file copy</td></tr>
+
+                    <tr><th colspan="2" style="color:#00ff41;">Administration</th></tr>
+                    <tr><td>sudo command</td><td>Run as root (admin)</td></tr>
+                    <tr><td>systemctl action service</td><td>Manage services (start/stop/status)</td></tr>
+                    <tr><td>apt install/update/remove</td><td>Package management (needs sudo)</td></tr>
+                    <tr><td>tar -czf/-xzf archive</td><td>Create/extract .tar.gz archives</td></tr>
+
+                    <tr><th colspan="2" style="color:#00ff41;">Environment & Help</th></tr>
+                    <tr><td>env / export VAR=val</td><td>Show/set environment variables</td></tr>
+                    <tr><td>alias name='cmd'</td><td>Create command shortcut</td></tr>
+                    <tr><td>history</td><td>Command history</td></tr>
+                    <tr><td>man command</td><td>Detailed manual page</td></tr>
+                    <tr><td>help / tutorial</td><td>Show help / start learning</td></tr>
+                </table>
+
+                <h3>Keyboard Shortcuts</h3>
+                <ul>
+                    <li><strong>Tab</strong> — auto-complete commands and file names</li>
+                    <li><strong>Up/Down</strong> — navigate command history</li>
+                    <li><strong>Ctrl+C</strong> — cancel current input</li>
+                    <li><strong>Ctrl+L</strong> — clear screen</li>
+                    <li><strong>Ctrl+U</strong> — clear current line</li>
+                </ul>
+
+                <h3>Pipe & Redirect</h3>
+                <ul>
+                    <li><code>cmd1 | cmd2</code> — pipe output of cmd1 into cmd2</li>
+                    <li><code>cmd &gt; file</code> — write output to file (overwrite)</li>
+                    <li><code>cmd &gt;&gt; file</code> — append output to file</li>
+                    <li><code>cmd1 ; cmd2</code> — run multiple commands</li>
+                </ul>
+
+                <h3>Interactive Tutorial</h3>
+                <p style="color:#ccc;">Type <code>tutorial</code> in the terminal to see all lessons. Covers navigation, files, grep, permissions, pipes, sysadmin, log analysis, and networking!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="filesystem.js"></script>
+    <script src="commands.js"></script>
+    <script src="tutorial.js"></script>
+    <script src="terminal.js"></script>
+</body>
+</html>
